@@ -1,0 +1,26 @@
+config_version=4
+
+_global_script_classes=[ {
+"base": "RigidBody",
+"class": "Part",
+"language": "GDScript",
+"path": "res://part.gd"
+} ]
+_global_script_class_icons={
+"Part": ""
+}
+
+[application]
+config/name="Lua Sandbox"
+run/main_scene="res://main.tscn"
+
+[display]
+window/size/width=1280
+window/size/height=720
+window/handheld/orientation="landscape"
+window/stretch/mode="2d"
+window/stretch/aspect="expand"
+
+[rendering]
+quality/driver/driver_name="GLES2"
+vram_compression/import_etc=true
