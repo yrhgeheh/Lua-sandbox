@@ -3,7 +3,7 @@ on: [push, workflow_dispatch]
 jobs:
   apk:
     runs-on: ubuntu-latest
-    container: barichello/godot-ci:3.5.3
+    container: barichello/godot-ci:3.5.1
     steps:
       - uses: actions/checkout@v4
       - name: Build
