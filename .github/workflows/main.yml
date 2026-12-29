@@ -1,0 +1,20 @@
+name: Build APK
+on: [push, workflow_dispatch]
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    container: barichello/godot-ci:3.5.3
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env:
+          HOME: /root
+        run: |
+          godot --path . -e --quit || true
+          godot --path . --export-debug "Android" "$PWD/sandbox.apk"
+          test -f sandbox.apk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LuaSandbox-APK
+          path: sandbox.apk
+          
